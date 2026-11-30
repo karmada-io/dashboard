@@ -99,6 +99,38 @@ Then you can access it via `http://localhost:8000`.
 
 You still need the jwt token to login to the dashboard.
 
+#### Deploy via Helm
+
+You can also deploy Karmada Dashboard using the Helm chart (requires Helm v3+).
+
+**Option 1: Install from the OCI registry**
+```bash
+helm install karmada-dashboard oci://docker.io/karmada/karmada-dashboard-chart --namespace karmada-system
+```
+
+**Option 2: Install from the local repository**
+```bash
+helm dependency update charts/karmada-dashboard
+helm install karmada-dashboard charts/karmada-dashboard --namespace karmada-system
+```
+
+> **Note:** By default, the chart expects the Karmada kubeconfig secret named `karmada-kubeconfig` (configured via `api.kubeconfigName`, `kubernetes_dashboard_api.kubeconfigName`, and `metrics_scraper.kubeconfigName` in `charts/karmada-dashboard/values.yaml`). If you generated `karmada-dashboard-config` using `hack/generate-karmada-dashboard-kubeconfig.sh`, override those values during install:
+> ```bash
+> helm install karmada-dashboard charts/karmada-dashboard \
+>   --namespace karmada-system \
+>   --set api.kubeconfigName=karmada-dashboard-config \
+>   --set kubernetes_dashboard_api.kubeconfigName=karmada-dashboard-config \
+>   --set metrics_scraper.kubeconfigName=karmada-dashboard-config
+> ```
+
+To customize service exposure (`web.service.type`, `ingress.enabled`), image tags, or metrics settings, refer to [`charts/karmada-dashboard/values.yaml`](charts/karmada-dashboard/values.yaml).
+
+To upgrade or uninstall the release:
+```bash
+helm upgrade karmada-dashboard charts/karmada-dashboard --namespace karmada-system
+helm uninstall karmada-dashboard --namespace karmada-system
+```
+
 3. Create Service Account
 
 switch user-context to karmada-apiserver:
