@@ -28,7 +28,7 @@
     "@changesets/cli": "^3.0.3",
     "@types/node": "^26.6.6",
     "husky": "^9.1.7",
-    "lint-staged": "^17.6.0",
+    "lint-staged": "^17.6.3",
     "tsdown": "^0.22.14",
     "tsx": "^4.23.15",
     "turbo": "^2.10.5",
