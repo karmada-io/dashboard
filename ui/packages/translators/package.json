@@ -17,7 +17,7 @@
   "author": "",
   "license": "ISC",
   "devDependencies": {
-    "tsdown": "^0.22.14",
+    "tsdown": "^0.23.8",
     "vite": "^8.0.16",
     "vitest": "^5.0.3"
   },
