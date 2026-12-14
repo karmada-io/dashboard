@@ -111,6 +111,7 @@ func (c *MCPClient) initializeStdioClient() error {
 
 	// Create client with the transport
 	mcpClient := client.NewClient(stdioTransport)
+	mcpClient.OnNotification(c.handleNotification)
 
 	// Start the client with the long-lived context
 	if err := mcpClient.Start(c.ctx); err != nil {
@@ -161,15 +162,7 @@ func (c *MCPClient) initializeSSEClient() error {
 		return fmt.Errorf("failed to create SSE MCP client: %w", err)
 	}
 
-	// Set up notification handler to react to server-sent events
-	mcpClient.OnNotification(func(notification mcp.JSONRPCNotification) {
-		klog.Infof("Received notification: %s", notification.Method)
-		// Handle specific notifications, e.g., when the tool list changes
-		if notification.Method == "tools/listChanged" {
-			c.ResetToolsState()
-			go c.loadToolsOnDemand()
-		}
-	})
+	mcpClient.OnNotification(c.handleNotification)
 
 	// Use a background context for the long-running client connection
 	c.ctx, c.cancel = context.WithCancel(context.Background())
@@ -211,6 +204,15 @@ func (c *MCPClient) initializeSSEClient() error {
 
 	klog.Infof("MCP SSE client connection established successfully")
 	return nil
+}
+
+// handleNotification reloads the tools when the server reports that its tool list changed.
+func (c *MCPClient) handleNotification(notification mcp.JSONRPCNotification) {
+	klog.Infof("Received notification: %s", notification.Method)
+	if notification.Method == mcp.MethodNotificationToolsListChanged {
+		c.ResetToolsState()
+		go c.loadToolsOnDemand()
+	}
 }
 
 // loadToolsOnDemand attempts to load tools if they haven't been loaded yet
