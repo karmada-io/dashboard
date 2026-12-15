@@ -16,3 +16,73 @@ limitations under the License.
 
 @layer theme, base, antd, components, utilities;
 @import 'tailwindcss';
+@import './styles/tokens.css';
+
+@theme inline {
+  /* Colors */
+  --color-ds-bg-canvas: var(--ds-bg-canvas);
+  --color-ds-text-primary: var(--ds-text-primary);
+  --color-ds-text-true-black: var(--ds-text-true-black);
+  --color-ds-text-secondary: var(--ds-text-secondary);
+  --color-ds-text-muted: var(--ds-text-muted);
+  --color-ds-text-placeholder: var(--ds-text-placeholder);
+  --color-ds-border-subtle: var(--ds-border-subtle);
+  --color-ds-surface-subtle: var(--ds-surface-subtle);
+  --color-ds-ship-text: var(--ds-ship-text);
+  --color-ds-preview-text: var(--ds-preview-text);
+  --color-ds-develop-text: var(--ds-develop-text);
+  --color-ds-console-blue: var(--ds-console-blue);
+  --color-ds-console-purple: var(--ds-console-purple);
+  --color-ds-console-pink: var(--ds-console-pink);
+  --color-ds-link-color: var(--ds-link-color);
+  --color-ds-focus-color: var(--ds-focus-color);
+  --color-ds-ring-blue: var(--ds-ring-blue);
+  --color-ds-overlay-backdrop: var(--ds-overlay-backdrop);
+  --color-ds-selection-bg: var(--ds-selection-bg);
+  --color-ds-badge-blue-bg: var(--ds-badge-blue-bg);
+  --color-ds-badge-blue-text: var(--ds-badge-blue-text);
+
+  /* Shadows */
+  --shadow-ds-ring: var(--ds-shadow-ring);
+  --shadow-ds-ring-light: var(--ds-shadow-ring-light);
+  --shadow-ds-card-subtle: var(--ds-shadow-card-subtle);
+  --shadow-ds-card-stack: var(--ds-shadow-card-stack);
+  --shadow-ds-focus-ring: var(--ds-focus-ring);
+
+  /* Typography */
+  --font-ds-sans: var(--ds-font-sans);
+  --font-ds-mono: var(--ds-font-mono);
+  --tracking-ds-display-max: var(--ds-tracking-display-max);
+  --tracking-ds-display: var(--ds-tracking-display);
+  --tracking-ds-heading: var(--ds-tracking-heading);
+  --tracking-ds-title: var(--ds-tracking-title);
+  --tracking-ds-body-semibold: var(--ds-tracking-body-semibold);
+  --tracking-ds-normal: var(--ds-tracking-normal);
+
+  /* Spacing */
+  --spacing-ds-1: var(--ds-space-1);
+  --spacing-ds-2: var(--ds-space-2);
+  --spacing-ds-3: var(--ds-space-3);
+  --spacing-ds-4: var(--ds-space-4);
+  --spacing-ds-5: var(--ds-space-5);
+  --spacing-ds-6: var(--ds-space-6);
+  --spacing-ds-8: var(--ds-space-8);
+  --spacing-ds-10: var(--ds-space-10);
+  --spacing-ds-12: var(--ds-space-12);
+  --spacing-ds-14: var(--ds-space-14);
+  --spacing-ds-16: var(--ds-space-16);
+  --spacing-ds-32: var(--ds-space-32);
+  --spacing-ds-36: var(--ds-space-36);
+  --spacing-ds-40: var(--ds-space-40);
+
+  /* Radius */
+  --radius-ds-micro: var(--ds-radius-micro);
+  --radius-ds-subtle: var(--ds-radius-subtle);
+  --radius-ds-standard: var(--ds-radius-standard);
+  --radius-ds-comfortable: var(--ds-radius-comfortable);
+  --radius-ds-image: var(--ds-radius-image);
+  --radius-ds-large: var(--ds-radius-large);
+  --radius-ds-xl: var(--ds-radius-xl);
+  --radius-ds-pill: var(--ds-radius-pill);
+  --radius-ds-circle: var(--ds-radius-circle);
+}
