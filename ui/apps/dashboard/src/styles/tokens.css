@@ -1,0 +1,129 @@
+/*
+Copyright 2026 The Karmada Authors.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+*/
+
+/*
+ * Design tokens derived from ui/DESIGN.md.
+ * Scoped under --ds-* custom properties so legacy UI styles remain unaffected.
+ */
+:root {
+  /* Colors: Neutrals & Canvas */
+  --ds-bg-canvas: #ffffff;
+  --ds-text-primary: #171717;
+  --ds-text-true-black: #000000;
+  --ds-text-secondary: #4d4d4d;
+  --ds-text-muted: #666666;
+  --ds-text-placeholder: #808080;
+  --ds-border-subtle: #ebebeb;
+  --ds-surface-subtle: #fafafa;
+
+  /* Colors: Workflow Accents */
+  --ds-ship-text: #ff5b4f;
+  --ds-preview-text: #de1d8d;
+  --ds-develop-text: #0a72ef;
+
+  /* Colors: Console / Code */
+  --ds-console-blue: #0070f3;
+  --ds-console-purple: #7928ca;
+  --ds-console-pink: #eb367f;
+
+  /* Colors: Interactive, States & Overlays */
+  --ds-link-color: #0072f5;
+  --ds-focus-color: hsla(212, 100%, 48%, 1);
+  --ds-ring-blue: rgba(147, 197, 253, 0.5);
+  --ds-overlay-backdrop: hsla(0, 0%, 98%, 1);
+  --ds-selection-bg: hsla(0, 0%, 95%, 1);
+  --ds-badge-blue-bg: #ebf5ff;
+  --ds-badge-blue-text: #0068d6;
+
+  /* Shadows & Depth (shadow-as-border system) */
+  --ds-shadow-ring: 0px 0px 0px 1px rgba(0, 0, 0, 0.08);
+  --ds-shadow-ring-light: 0px 0px 0px 1px rgb(235, 235, 235);
+  --ds-shadow-card-subtle:
+    0px 0px 0px 1px rgba(0, 0, 0, 0.08),
+    0px 2px 2px rgba(0, 0, 0, 0.04);
+  /*
+   * Note: ui/DESIGN.md Section 2 writes `#fafafa 0px 0px 0px 1px` without `inset`,
+   * whereas Section 6 describes it as an "inner #fafafa ring". Using `inset` prevents
+   * it from being occluded behind the outer 1px rgba(0, 0, 0, 0.08) ring.
+   */
+  --ds-shadow-card-stack:
+    0px 0px 0px 1px rgba(0, 0, 0, 0.08),
+    0px 2px 2px rgba(0, 0, 0, 0.04),
+    0px 8px 8px -8px rgba(0, 0, 0, 0.04),
+    inset 0px 0px 0px 1px #fafafa;
+  --ds-focus-ring: 0px 0px 0px 2px hsla(212, 100%, 48%, 1);
+
+  /* Typography: Font Families */
+  --ds-font-sans:
+    'Geist Sans', 'Geist', Arial, 'Apple Color Emoji', 'Segoe UI Emoji',
+    'Segoe UI Symbol', sans-serif;
+  --ds-font-mono:
+    'Geist Mono', ui-monospace, SFMono-Regular, 'Roboto Mono', Menlo, Monaco,
+    'Liberation Mono', 'DejaVu Sans Mono', 'Courier New', monospace;
+
+  /* Typography: OpenType Features (opt-in only) */
+  --ds-font-feature-liga: 'liga' 1;
+  --ds-font-feature-tnum: 'tnum' 1;
+  --ds-font-feature-liga-tnum: 'liga' 1, 'tnum' 1;
+
+  /* Typography: Negative Letter-Spacing Scale */
+  --ds-tracking-display-max: -2.88px;
+  --ds-tracking-display: -2.4px;
+  --ds-tracking-heading: -1.28px;
+  --ds-tracking-title: -0.96px;
+  --ds-tracking-body-semibold: -0.32px;
+  --ds-tracking-normal: 0;
+
+  /* Spacing Scale (intentional jump from 16px to 32px) */
+  --ds-space-1: 1px;
+  --ds-space-2: 2px;
+  --ds-space-3: 3px;
+  --ds-space-4: 4px;
+  --ds-space-5: 5px;
+  --ds-space-6: 6px;
+  --ds-space-8: 8px;
+  --ds-space-10: 10px;
+  --ds-space-12: 12px;
+  --ds-space-14: 14px;
+  --ds-space-16: 16px;
+  --ds-space-32: 32px;
+  --ds-space-36: 36px;
+  --ds-space-40: 40px;
+
+  /* Border Radius Scale */
+  --ds-radius-micro: 2px;
+  --ds-radius-subtle: 4px;
+  --ds-radius-standard: 6px;
+  --ds-radius-comfortable: 8px;
+  --ds-radius-image: 12px;
+  --ds-radius-large: 64px;
+  --ds-radius-xl: 100px;
+  --ds-radius-pill: 9999px;
+  --ds-radius-circle: 50%;
+}
+
+/* Opt-in OpenType feature utility classes (do not apply globally to body) */
+.ds-liga {
+  font-feature-settings: var(--ds-font-feature-liga);
+}
+
+.ds-tnum {
+  font-feature-settings: var(--ds-font-feature-tnum);
+}
+
+.ds-liga-tnum {
+  font-feature-settings: var(--ds-font-feature-liga-tnum);
+}
