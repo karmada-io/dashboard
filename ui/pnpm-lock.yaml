@@ -422,8 +422,8 @@ importers:
         specifier: workspace:*
         version: link:../utils
       got:
-        specifier: ^16.2.0
-        version: 16.2.0
+        specifier: ^16.3.2
+        version: 16.3.2
       openai:
         specifier: ^7.2.0
         version: 7.2.0(ws@8.21.3)(zod@4.2.1)
@@ -3507,8 +3507,8 @@ packages:
   fast-wrap-ansi@0.2.2:
     resolution: {integrity: sha512-7F2Fl+TjRSenLqlU3UjSH0iyqopqoZIu7eZVpEirP2g1GtWa2G/ecEmBdgz31+Mxr+ELclgg6sokpSFIQiZ02Q==}
 
-  fastq@1.20.3:
-    resolution: {integrity: sha512-XKv5nnLs6nLF71NgiKJLIZFLkPyIEuOselLG7ujZnGrRfQK8HpvY+WqKhAJUAdLomwVHErVS4LfxFlPq0/FTAw==}
+  fastq@1.20.5:
+    resolution: {integrity: sha512-+dv5giXJKX0KDuv811PTv40wzmuwvan6gane0VJdtiThfHRFUzPIKp+Q9e1kT/oanUDCgj7ppIp8X2E2JWt8KQ==}
 
   faye-websocket@0.11.4:
     resolution: {integrity: sha512-CzbClwlXAuiRQAlUyfqPgvPoNKTckTPGfwZV4ZdAhVcP2lh9KUxJg2b5GkE7XbjKQ3YJnQ9z6D9ntLAlB+tP8g==}
@@ -3649,8 +3649,8 @@ packages:
     resolution: {integrity: sha512-ZUKRh6/kUFoAiTAtTYPZJ3hw9wNxx+BIBOijnlG9PnrJsCcSjs1wyyD6vJpaYtgnzDrKYRSqf3OO6Rfa93xsRg==}
     engines: {node: '>= 0.4'}
 
-  got@16.2.0:
-    resolution: {integrity: sha512-aOgWdlVL/pipu3Cqr9okwOdRZPsWwntgTup+eTn2fE1k4vky6oybjVUZxCSdAfOJkSxoyGKcGlgxf2+LcPdgVg==}
+  got@16.3.2:
+    resolution: {integrity: sha512-EdhBdIVjgAKgNuzwlztWXtyPyqaRfN8SUioBJiODIZfBLzJRhFXEvP35Jl9Zk6R3iUxq9N+Y6mWEpRW0Jpd8RA==}
     engines: {node: '>=22'}
 
   graceful-fs@4.2.11:
@@ -6146,7 +6146,7 @@ snapshots:
   '@nodelib/fs.walk@1.2.8':
     dependencies:
       '@nodelib/fs.scandir': 2.1.5
-      fastq: 1.20.3
+      fastq: 1.20.5
 
   '@oxc-project/types@0.133.0': {}
 
@@ -8460,7 +8460,7 @@ snapshots:
     dependencies:
       fast-string-width: 3.0.2
 
-  fastq@1.20.3:
+  fastq@1.20.5:
     dependencies:
       reusify: 1.1.0
 
@@ -8615,7 +8615,7 @@ snapshots:
 
   gopd@1.2.0: {}
 
-  got@16.2.0:
+  got@16.3.2:
     dependencies:
       '@sindresorhus/is': 8.1.0
       byte-counter: 0.1.0
