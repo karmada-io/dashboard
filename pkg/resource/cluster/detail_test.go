@@ -53,6 +53,25 @@ func TestGetClusterAllocatedResourcesUsesAllocatableMemoryCapacity(t *testing.T)
 	}
 }
 
+func TestMemoryFractionForLargeClusters(t *testing.T) {
+	cluster := &v1alpha1.Cluster{
+		Status: v1alpha1.ClusterStatus{
+			ResourceSummary: &v1alpha1.ResourceSummary{
+				Allocatable: corev1.ResourceList{corev1.ResourceMemory: resource.MustParse("16Ti")},
+				Allocated:   corev1.ResourceList{corev1.ResourceMemory: resource.MustParse("4Ti")},
+			},
+		},
+	}
+
+	got, err := getclusterAllocatedResources(cluster)
+	if err != nil {
+		t.Fatalf("getclusterAllocatedResources() error = %v", err)
+	}
+	if got.MemoryFraction != 25 {
+		t.Fatalf("MemoryFraction = %v, want 25", got.MemoryFraction)
+	}
+}
+
 // With no accelerator_resources configured, nvidia.com/gpu is counted.
 func TestGetClusterAllocatedResourcesReportsGPUs(t *testing.T) {
 	cluster := &v1alpha1.Cluster{

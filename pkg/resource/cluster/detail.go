@@ -85,7 +85,8 @@ func getclusterAllocatedResourcesFor(cluster *v1alpha1.Cluster, acceleratorResou
 	var memoryCapacity = allocatableMemory.Value()
 	var memoryFraction float64
 	if memoryCapacity > 0 {
-		memoryFraction = float64(allocatedMemory.ScaledValue(resource.Micro)) / float64(allocatableMemory.ScaledValue(resource.Micro)) * 100
+		// Scaling bytes to micro-units overflows int64 above roughly 8.4 TiB.
+		memoryFraction = allocatedMemory.AsApproximateFloat64() / allocatableMemory.AsApproximateFloat64() * 100
 	}
 
 	allocatablePod := cluster.Status.ResourceSummary.Allocatable.Pods()
